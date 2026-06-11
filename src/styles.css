@@ -1,0 +1,173 @@
+/* ==========================================================================
+   @aircube/ui — Aircube OS design system
+   Brand: encre #231D15 · ivoire #FAF7F1 · laiton #A9823C. Type: Inter.
+   Light is the default (V1). Add data-theme="dark" on a parent for the dark
+   theme (V2). Everything is driven by the CSS variables below — components
+   never hard-code a color.
+   ========================================================================== */
+
+:root {
+  --ac-bg: #f7f6f3;
+  --ac-sidebar-bg: #ffffff;
+  --ac-surface: #ffffff;
+  --ac-surface-2: #faf7f1;
+  --ac-text: #231d15;
+  --ac-text-soft: #5b5345;
+  --ac-text-muted: #9c8d72;
+  --ac-line: #e7decf;
+  --ac-line-soft: #f1ece2;
+  --ac-brass: #a9823c;
+  --ac-on-brass: #ffffff;
+  --ac-active-bg: #231d15;
+  --ac-on-active: #ffffff;
+  --ac-active-ic: #a9823c;
+  --ac-pos-bg: #e9f6ec;
+  --ac-pos-fg: #1e7a3a;
+  --ac-radius: 8px;
+  --ac-font: Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ac-serif: "Cormorant", Georgia, "Times New Roman", serif;
+}
+
+[data-theme="dark"] {
+  --ac-bg: #17130d;
+  --ac-sidebar-bg: #120f0a;
+  --ac-surface: #211b13;
+  --ac-surface-2: #2a2218;
+  --ac-text: #efe9dc;
+  --ac-text-soft: #bcb09a;
+  --ac-text-muted: #9b8e76;
+  --ac-line: #3a3024;
+  --ac-line-soft: #2c2419;
+  --ac-brass: #cda75f;
+  --ac-on-brass: #1a140c;
+  --ac-active-bg: #cda75f;
+  --ac-on-active: #1a140c;
+  --ac-active-ic: #1a140c;
+  --ac-pos-bg: #16321d;
+  --ac-pos-fg: #5cc97e;
+}
+
+/* ---- Shell -------------------------------------------------------------- */
+.acx-shell {
+  display: flex;
+  height: 100vh;
+  background: var(--ac-bg);
+  color: var(--ac-text);
+  font-family: var(--ac-font);
+  font-size: 13px;
+}
+.acx-shell *,
+.acx-shell *::before,
+.acx-shell *::after { box-sizing: border-box; }
+
+.acx-side {
+  width: 232px;
+  flex-shrink: 0;
+  background: var(--ac-sidebar-bg);
+  border-right: 1px solid var(--ac-line);
+  display: flex;
+  flex-direction: column;
+}
+.acx-brand {
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--ac-line);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.acx-brand__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ac-brass); }
+.acx-brand__sub { font-size: 10px; color: var(--ac-text-muted); letter-spacing: 0.1em; font-weight: 600; }
+
+.acx-nav { flex: 1; overflow-y: auto; padding: 12px 10px; }
+.acx-grp { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ac-text-muted); padding: 14px 12px 6px; }
+.acx-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--ac-radius);
+  color: var(--ac-text-soft);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.acx-item:hover { background: var(--ac-surface-2); }
+.acx-item--active { background: var(--ac-active-bg); color: var(--ac-on-active); }
+.acx-item--active .acx-item__ic { color: var(--ac-active-ic); }
+.acx-item__ic { width: 16px; text-align: center; flex-shrink: 0; opacity: 0.9; }
+.acx-item__badge {
+  margin-left: auto;
+  background: var(--ac-brass);
+  color: var(--ac-on-brass);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+.acx-item--active .acx-item__badge { background: var(--ac-on-active); color: var(--ac-brass); }
+
+.acx-you {
+  padding: 12px 16px;
+  border-top: 1px solid var(--ac-line);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--ac-text-soft);
+}
+.acx-you__av {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--ac-active-bg); color: var(--ac-on-active);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; flex-shrink: 0;
+}
+.acx-you__role { color: var(--ac-text-muted); font-size: 11px; }
+
+.acx-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.acx-top {
+  height: 56px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--ac-line);
+  background: var(--ac-surface);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 22px;
+}
+.acx-top__title { font-size: 15px; font-weight: 600; }
+.acx-top__right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.acx-content { flex: 1; min-height: 0; overflow: auto; }
+
+/* ---- Primitives --------------------------------------------------------- */
+.acx-search {
+  background: var(--ac-bg);
+  border: 1px solid var(--ac-line);
+  border-radius: var(--ac-radius);
+  padding: 7px 12px;
+  color: var(--ac-text-muted);
+  font-size: 12px;
+  font-family: inherit;
+  min-width: 200px;
+}
+.acx-pill {
+  font-size: 11px; font-weight: 600;
+  color: var(--ac-brass);
+  border: 1px solid var(--ac-brass);
+  padding: 3px 9px; border-radius: 20px;
+}
+.acx-card { background: var(--ac-surface); border: 1px solid var(--ac-line); border-radius: 12px; }
+.acx-btn {
+  border: none; border-radius: var(--ac-radius);
+  padding: 8px 16px; font-size: 12px; font-weight: 600;
+  font-family: inherit; cursor: pointer;
+}
+.acx-btn--primary { background: var(--ac-brass); color: var(--ac-on-brass); }
+.acx-btn--secondary { background: var(--ac-surface); border: 1px solid var(--ac-line); color: var(--ac-text); }
+.acx-badge { font-size: 10px; padding: 1px 8px; border-radius: 10px; background: var(--ac-pos-bg); color: var(--ac-pos-fg); }
+.acx-kv { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--ac-line-soft); font-size: 12px; }
+.acx-kv > span { color: var(--ac-text-muted); }
+.acx-kv > b { font-weight: 600; }
+.acx-serif { font-family: var(--ac-serif); }

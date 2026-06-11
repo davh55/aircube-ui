@@ -1,0 +1,29 @@
+{
+  "name": "@aircube/ui",
+  "version": "0.1.0",
+  "description": "Shared Aircube OS design system: brand tokens (encre/ivoire/laiton, Inter), light + dark themes, and the AppShell (left sidebar + topbar) used across the unified internal apps. Presentational, props-driven, no Tailwind coupling.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').copyFileSync('src/styles.css','dist/styles.css')\"",
+    "prepare": "tsc && node -e \"require('fs').copyFileSync('src/styles.css','dist/styles.css')\""
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
