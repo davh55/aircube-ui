@@ -38,8 +38,12 @@ export interface AppShellProps {
   topRight?: ReactNode;
   /** Link component to render nav items with (e.g. next/link). Defaults to <a>. */
   linkComponent?: ElementType;
-  /** "light" (default) or "dark" — sets data-theme on the shell root. */
-  theme?: "light" | "dark";
+  /**
+   * "light" (default), "dark", or "auto". `auto` follows the OS appearance via
+   * the prefers-color-scheme media query (which itself can be time-scheduled by
+   * the OS). Sets data-theme on the shell root.
+   */
+  theme?: "light" | "dark" | "auto";
   children: ReactNode;
 }
 
@@ -72,7 +76,7 @@ export function AppShell({
 }: AppShellProps) {
   const Link: ElementType = linkComponent ?? "a";
   return (
-    <div className="acx-shell" data-theme={theme === "dark" ? "dark" : undefined}>
+    <div className="acx-shell" data-theme={theme}>
       <aside className="acx-side">
         <div className="acx-brand">{brand ?? defaultBrand()}</div>
         <nav className="acx-nav">

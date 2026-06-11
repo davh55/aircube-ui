@@ -28,7 +28,10 @@
   --ac-serif: "Cormorant", Georgia, "Times New Roman", serif;
 }
 
-[data-theme="dark"] {
+/* Dark tokens: applied when explicitly dark, OR in auto mode when the OS
+   prefers dark (prefers-color-scheme, which the OS can schedule by time). */
+[data-theme="dark"],
+[data-theme="auto"] {
   --ac-bg: #17130d;
   --ac-sidebar-bg: #120f0a;
   --ac-surface: #211b13;
@@ -45,6 +48,27 @@
   --ac-active-ic: #1a140c;
   --ac-pos-bg: #16321d;
   --ac-pos-fg: #5cc97e;
+}
+/* In auto mode, REVERT to the light tokens when the OS prefers light. */
+@media (prefers-color-scheme: light) {
+  [data-theme="auto"] {
+    --ac-bg: #f7f6f3;
+    --ac-sidebar-bg: #ffffff;
+    --ac-surface: #ffffff;
+    --ac-surface-2: #faf7f1;
+    --ac-text: #231d15;
+    --ac-text-soft: #5b5345;
+    --ac-text-muted: #9c8d72;
+    --ac-line: #e7decf;
+    --ac-line-soft: #f1ece2;
+    --ac-brass: #a9823c;
+    --ac-on-brass: #ffffff;
+    --ac-active-bg: #231d15;
+    --ac-on-active: #ffffff;
+    --ac-active-ic: #a9823c;
+    --ac-pos-bg: #e9f6ec;
+    --ac-pos-fg: #1e7a3a;
+  }
 }
 
 /* ---- Shell -------------------------------------------------------------- */
